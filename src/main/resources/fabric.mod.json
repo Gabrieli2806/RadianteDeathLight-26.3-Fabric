@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "radiantedeathlight",
+  "version": "${version}",
+  "name": "Radiante Death Light",
+  "description": "Undead burn only where sunlight actually reaches them, following the sun Radiante renders: shadows protect them, a low sun under an overhang does not.",
+  "authors": [
+    "Gabrieli2806"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "com.g2806.radiantedeathlight.RadianteDeathLight"
+    ]
+  },
+  "mixins": [
+    "radiantedeathlight.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": "*",
+    "minecraft": "${minecraft_version}",
+    "fabric-api": "*",
+    "radiante": "*"
+  }
+}
