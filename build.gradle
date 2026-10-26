@@ -22,13 +22,27 @@ repositories {
 	mavenCentral()
 }
 
+// The Radiante jar: radiante_jar when set, otherwise the one built in the Radiante checkout for its current version.
+// Picking it by version rather than by a fixed name keeps the build working as Radiante's version moves on, and
+// names the missing jar instead of compiling against nothing.
+def radianteJar = providers.gradleProperty('radiante_jar').map { file(it) }.orElse(provider {
+	def dir = file(project.radiante_dir)
+	def properties = new Properties()
+	file("${dir}/gradle.properties").withInputStream { properties.load(it) }
+	file("${dir}/fabric/build/libs/radiante-fabric-${properties.getProperty('mod_version')}+${properties.getProperty('minecraft_version')}.jar")
+}).get()
+if (!radianteJar.isFile()) {
+	throw new GradleException("Radiante jar not found: ${radianteJar}. Build it with ./gradlew :fabric:build in ${project.radiante_dir}, or set radiante_jar.")
+}
+
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-	// Radiante is required at runtime and is not bundled: players install it next to this mod.
-	implementation files(project.radiante_jar)
+	// Radiante is not bundled: players install it next to this mod. It is optional at runtime (see fabric.mod.json),
+	// so the addon also runs on a dedicated server, where Radiante, a client mod, is not loaded.
+	implementation files(radianteJar)
 }
 
 loom {
