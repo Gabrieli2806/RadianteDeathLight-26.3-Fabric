@@ -2,6 +2,7 @@ package com.g2806.radiantedeathlight.mixin;
 
 import com.g2806.radiantedeathlight.DeathLightSettings;
 import com.g2806.radiantedeathlight.Shade;
+import com.g2806.radiantedeathlight.ShadeSearch;
 import com.g2806.radiantedeathlight.Sunlight;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -19,7 +20,8 @@ import org.spongepowered.asm.mixin.injection.At;
  * A mob avoiding the sun (RestrictSunGoal) cuts its paths short before the first block the sun reaches, as vanilla
  * does with blocks open to the sky, but by the traced sun. A mob in deep shade keeps to deep shade, so it stops a
  * little inside the shadow rather than on its edge; a mob in shallow shade may still walk anywhere shaded, so it can
- * get deeper.
+ * get deeper. A mob walking to the shade {@link ShadeSearch} found for it is not held back: the way there may cross
+ * the sun.
  */
 @Mixin(GroundPathNavigation.class)
 public abstract class GroundPathNavigationMixin extends PathNavigation {
@@ -37,7 +39,8 @@ public abstract class GroundPathNavigationMixin extends PathNavigation {
         if (!radiantedeathlight$traced()) {
             return original.call(level, pos);
         }
-        if (Sunlight.reaches(mob)) {
+        // A mob setting off for shade it found keeps its whole path, as vanilla does for a mob in the sun.
+        if (ShadeSearch.pathingToShade || Sunlight.reaches(mob)) {
             return true;
         }
         Boolean deep = Shade.isShaded(level, mob.blockPosition(), mob.getBbHeight(), true);

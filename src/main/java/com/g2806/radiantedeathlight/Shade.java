@@ -4,6 +4,7 @@ import it.unimi.dsi.fastutil.longs.Long2LongOpenHashMap;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -22,14 +23,20 @@ public final class Shade {
      */
     private static final int CACHE_TICKS = 60;
     private static final int MAX_CACHED = 32768;
+    /** The sun may turn this many degrees before every answer is dropped, about what it turns in a normal cache life. */
+    private static final float MAX_ANGLE_CHANGE = 1.0f;
     private static final int RAYS_PER_TICK = 400;
     /**
      * Deep shade must also hold for the sun this many degrees on, about a third of a day-hour: a mob that hides
      * there is not uncovered by the shadow moving as soon as it arrives.
      */
     private static final float LOOK_AHEAD_DEGREES = 4.0f;
-    /** Deep shade must cover the corners of a block this far from its centre, wider than any burning mob. */
-    private static final double CORNER = 0.45;
+    /**
+     * Deep shade must cover the corners of a block this far from its centre: the half width of a zombie or a
+     * skeleton, since a mob hiding there is walked to the middle of the block. A wider margin turned down the shade
+     * right under a one-block roof as soon as the sun was three degrees from straight up, around noon.
+     */
+    private static final double CORNER = 0.3;
     private static final double[][] CORNERS = {{CORNER, CORNER}, {CORNER, -CORNER}, {-CORNER, CORNER}, {-CORNER, -CORNER}};
 
     private static final Map<Level, State> STATES = new WeakHashMap<>();
@@ -53,8 +60,13 @@ public final class Shade {
         if (state.tick != now) {
             state.tick = now;
             state.raysAtTickStart = Sunlight.RayCast.count;
-            if (now - state.cleared > CACHE_TICKS * 4 || state.size() > MAX_CACHED) {
+            // The answers hold for the sun they were traced with. /time set, a bed or a mod moving the clock turns
+            // the sun at once, and noon's shade under a small roof would be kept into the evening.
+            float angle = Sunlight.sunAngle(level);
+            if (now - state.cleared > CACHE_TICKS * 4 || state.size() > MAX_CACHED
+                || Math.abs(Mth.wrapDegrees(angle - state.angle)) > MAX_ANGLE_CHANGE) {
                 state.clear(now);
+                state.angle = angle;
             }
         }
         Long2LongOpenHashMap cache = state.cache(height < 1.2, deep);
@@ -123,6 +135,7 @@ public final class Shade {
         private long tick = Long.MIN_VALUE;
         private long raysAtTickStart;
         private long cleared;
+        private float angle;
 
         Long2LongOpenHashMap cache(boolean small, boolean deep) {
             return caches[(small ? 2 : 0) + (deep ? 1 : 0)];
