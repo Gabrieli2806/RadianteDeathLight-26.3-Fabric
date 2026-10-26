@@ -27,7 +27,7 @@ public abstract class ZombieGoalsMixin extends Monster {
 
     @Inject(method = "registerGoals", at = @At("TAIL"))
     private void radiantedeathlight$seekShade(CallbackInfo ci) {
-        if (DeathLightSettings.zombiesSeekShade && this.is(EntityTypeTags.BURN_IN_DAYLIGHT)) {
+        if (DeathLightSettings.zombiesSeekShade() && this.is(EntityTypeTags.BURN_IN_DAYLIGHT)) {
             this.goalSelector.addGoal(2, new RestrictSunGoal(this));
             this.goalSelector.addGoal(3, new FleeSunGoal(this, 1.0));
         }

@@ -19,11 +19,13 @@ import org.slf4j.LoggerFactory;
 
 public final class RadianteDeathLight implements ModInitializer {
 
+    public static final String MOD_ID = "radiantedeathlight";
     public static final Logger LOGGER = LoggerFactory.getLogger("RadianteDeathLight");
     private static final double STATUS_RANGE = 32.0;
 
     @Override
     public void onInitialize() {
+        DeathLightSettings.register();
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
             dispatcher.register(Commands.literal("deathlight")
                 .then(Commands.literal("rays").executes(context -> {

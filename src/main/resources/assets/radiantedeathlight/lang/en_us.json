@@ -1,0 +1,11 @@
+{
+  "radiantedeathlight.name": "Death Light",
+  "radiantedeathlight.option.traced_sun_burning": "Burn in Traced Sunlight",
+  "radiantedeathlight.option.traced_sun_burning.tooltip": "Undead burn only where the sun's rays reach them: shadows protect them, a roof does not when the sun shines in from the side.\nOff: Minecraft's open-sky test.",
+  "radiantedeathlight.option.traced_sun_ai": "Hide in Real Shade",
+  "radiantedeathlight.option.traced_sun_ai.tooltip": "Burning undead walk to a spot the sun's rays do not reach, and keep their paths out of the sun.\nOff: they look for any block over their head.",
+  "radiantedeathlight.option.zombies_seek_shade": "Zombies Seek Shade",
+  "radiantedeathlight.option.zombies_seek_shade.tooltip": "Zombies, zombie villagers and drowned hide from the sun like skeletons, and will not chase you into it.\nApplies to zombies loaded after the change.",
+  "radiantedeathlight.option.show_rays": "Show Sun Rays",
+  "radiantedeathlight.option.show_rays.tooltip": "Draws the sunlight rays of nearby undead: yellow reaches the sun, red is shaded. Same as /deathlight rays."
+}

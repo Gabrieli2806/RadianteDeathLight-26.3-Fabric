@@ -70,6 +70,6 @@ public abstract class FleeSunGoalMixin {
 
     @Unique
     private boolean radiantedeathlight$traced() {
-        return DeathLightSettings.tracedSunAi && mob.is(EntityTypeTags.BURN_IN_DAYLIGHT);
+        return DeathLightSettings.tracedSunAi() && mob.is(EntityTypeTags.BURN_IN_DAYLIGHT);
     }
 }

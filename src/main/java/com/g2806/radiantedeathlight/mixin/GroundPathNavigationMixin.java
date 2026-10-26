@@ -58,6 +58,6 @@ public abstract class GroundPathNavigationMixin extends PathNavigation {
 
     @Unique
     private boolean radiantedeathlight$traced() {
-        return DeathLightSettings.tracedSunAi && mob.is(EntityTypeTags.BURN_IN_DAYLIGHT);
+        return DeathLightSettings.tracedSunAi() && mob.is(EntityTypeTags.BURN_IN_DAYLIGHT);
     }
 }

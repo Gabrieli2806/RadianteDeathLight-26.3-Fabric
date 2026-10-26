@@ -18,6 +18,6 @@ public class MobSunlightMixin {
     @ModifyExpressionValue(method = "isSunBurnTick", at = @At(value = "INVOKE",
         target = "Lnet/minecraft/world/level/Level;canSeeSky(Lnet/minecraft/core/BlockPos;)Z"))
     private boolean radiantedeathlight$sunReaches(boolean canSeeSky) {
-        return DeathLightSettings.tracedSunBurning ? Sunlight.reaches((Mob) (Object) this) : canSeeSky;
+        return DeathLightSettings.tracedSunBurning() ? Sunlight.reaches((Mob) (Object) this) : canSeeSky;
     }
 }

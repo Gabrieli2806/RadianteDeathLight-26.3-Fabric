@@ -1,0 +1,11 @@
+{
+  "radiantedeathlight.name": "Death Light",
+  "radiantedeathlight.option.traced_sun_burning": "Arder con luz trazada",
+  "radiantedeathlight.option.traced_sun_burning.tooltip": "Los no-muertos solo arden donde les llegan los rayos del sol: las sombras los protegen, un techo no si el sol entra de lado.\nApagado: la prueba de cielo abierto de Minecraft.",
+  "radiantedeathlight.option.traced_sun_ai": "Esconderse en sombra real",
+  "radiantedeathlight.option.traced_sun_ai.tooltip": "Los no-muertos que arden caminan a un sitio donde no llegan los rayos del sol y evitan el sol al caminar.\nApagado: buscan cualquier bloque sobre la cabeza.",
+  "radiantedeathlight.option.zombies_seek_shade": "Zombis buscan sombra",
+  "radiantedeathlight.option.zombies_seek_shade.tooltip": "Zombis, aldeanos zombi y ahogados se esconden del sol como los esqueletos, y no te persiguen al sol.\nSe aplica a los zombis cargados después del cambio.",
+  "radiantedeathlight.option.show_rays": "Mostrar rayos de sol",
+  "radiantedeathlight.option.show_rays.tooltip": "Dibuja los rayos de sol de los no-muertos cercanos: amarillo llega al sol, rojo está a la sombra. Igual que /deathlight rays."
+}

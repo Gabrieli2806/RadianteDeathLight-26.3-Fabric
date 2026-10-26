@@ -1,6 +1,6 @@
 package com.g2806.radiantedeathlight;
 
-import net.fabricmc.loader.api.FabricLoader;
+import com.g2806.radiante.api.RadianteApi;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.world.attribute.EnvironmentAttributes;
@@ -30,12 +30,6 @@ public final class Sunlight {
     private static final double MAX_RAY_LENGTH = 512.0;
     /** Head, middle and feet: a mob half in shadow still burns where the light touches it. */
     static final double[] SAMPLE_HEIGHTS = {0.9, 0.5, 0.1};
-    /**
-     * Radiante is a client mod: on a dedicated server it is not loaded, and the sun follows Minecraft's own path,
-     * which is also the path Radiante draws until a player leans or turns it in its settings.
-     */
-    private static final boolean RADIANTE = FabricLoader.getInstance().isModLoaded("radiante");
-
     private Sunlight() {
     }
 
@@ -67,7 +61,7 @@ public final class Sunlight {
     /** Unit vector towards the sun at a sun angle in degrees, or null while it is too low to burn anything. */
     static @Nullable Vec3 sunDirection(float sunAngleDegrees) {
         float radians = sunAngleDegrees * (float) (Math.PI / 180.0);
-        Vec3 toSun = RADIANTE ? RadianteSun.direction(radians) : new Vec3(-Math.sin(radians), Math.cos(radians), 0.0);
+        Vec3 toSun = RadianteApi.sunDirection(radians);
         return toSun.y < MIN_SUN_HEIGHT ? null : toSun;
     }
 

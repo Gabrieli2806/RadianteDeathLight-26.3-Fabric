@@ -33,7 +33,7 @@ public final class RayPreview {
     }
 
     public static void tick(ServerLevel level) {
-        if (!enabled || level.getGameTime() % INTERVAL_TICKS != 0) {
+        if (!(enabled || DeathLightSettings.showRays()) || level.getGameTime() % INTERVAL_TICKS != 0) {
             return;
         }
         Vec3 toSun = Sunlight.sunDirection(level);
