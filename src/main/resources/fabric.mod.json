@@ -8,6 +8,7 @@
     "Gabrieli2806"
   ],
   "license": "MIT",
+  "icon": "assets/radiantedeathlight/icon.png",
   "environment": "client",
   "entrypoints": {
     "main": [
