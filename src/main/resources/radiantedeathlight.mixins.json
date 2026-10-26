@@ -4,7 +4,10 @@
   "package": "com.g2806.radiantedeathlight.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "MobSunlightMixin"
+    "FleeSunGoalMixin",
+    "GroundPathNavigationMixin",
+    "MobSunlightMixin",
+    "ZombieGoalsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

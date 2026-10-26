@@ -1,5 +1,6 @@
 package com.g2806.radiantedeathlight.mixin;
 
+import com.g2806.radiantedeathlight.DeathLightSettings;
 import com.g2806.radiantedeathlight.Sunlight;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.world.entity.Mob;
@@ -17,6 +18,6 @@ public class MobSunlightMixin {
     @ModifyExpressionValue(method = "isSunBurnTick", at = @At(value = "INVOKE",
         target = "Lnet/minecraft/world/level/Level;canSeeSky(Lnet/minecraft/core/BlockPos;)Z"))
     private boolean radiantedeathlight$sunReaches(boolean canSeeSky) {
-        return Sunlight.reaches((Mob) (Object) this);
+        return DeathLightSettings.tracedSunBurning ? Sunlight.reaches((Mob) (Object) this) : canSeeSky;
     }
 }
