@@ -50,6 +50,9 @@ loom {
 		client {
 			runDir = "run"
 		}
+		server {
+			runDir = "run-server"
+		}
 	}
 }
 

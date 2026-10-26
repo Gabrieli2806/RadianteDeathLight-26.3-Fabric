@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.EntityTypeTags;
@@ -56,9 +57,14 @@ public final class RadianteDeathLight implements ModInitializer {
             Boolean deep = Shade.isShaded(level, mob.blockPosition(), mob.getBbHeight(), true);
             boolean fleeing = mob.getGoalSelector().getAvailableGoals().stream()
                 .anyMatch(goal -> goal.isRunning() && goal.getGoal() instanceof FleeSunGoal);
-            report(source, String.format("%s #%d at (%.1f, %.1f, %.1f): %s, %s, %s%s",
+            Vec3 headBlocker = toSun == null ? null
+                : Sunlight.blocker(level, Sunlight.samplePoint(mob, Sunlight.SAMPLE_HEIGHTS[0]), toSun);
+            String shadedBy = headBlocker == null ? "" : String.format(" (head shaded by %s at %.1f, %.1f, %.1f)",
+                level.getBlockState(BlockPos.containing(headBlocker.add(toSun.scale(1.0e-3)))).getBlock()
+                    .getName().getString(), headBlocker.x, headBlocker.y, headBlocker.z);
+            report(source, String.format("%s #%d at (%.1f, %.1f, %.1f): %s%s, %s, %s%s",
                 mob.getType().toShortString(), mob.getId(), mob.getX(), mob.getY(), mob.getZ(),
-                Sunlight.reaches(mob) ? "LIT" : "shaded",
+                Sunlight.reaches(mob) ? "LIT" : "shaded", shadedBy,
                 deep == null ? "deep shade unknown" : deep ? "deep shade" : "not deep shade",
                 mob.isOnFire() ? "BURNING" : "not burning",
                 fleeing ? ", fleeing the sun" : ""));
