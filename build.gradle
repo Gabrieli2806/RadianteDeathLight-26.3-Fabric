@@ -29,7 +29,9 @@ def radianteJar = providers.gradleProperty('radiante_jar').map { file(it) }.orEl
 	def dir = file(project.radiante_dir)
 	def properties = new Properties()
 	file("${dir}/gradle.properties").withInputStream { properties.load(it) }
-	file("${dir}/fabric/build/libs/radiante-fabric-${properties.getProperty('mod_version')}+${properties.getProperty('minecraft_version')}.jar")
+	// A snapshot build names its jar after the release it leads to (minecraft_version_label), not the snapshot.
+	def mcLabel = properties.getProperty('minecraft_version_label', properties.getProperty('minecraft_version'))
+	file("${dir}/fabric/build/libs/radiante-fabric-${properties.getProperty('mod_version')}+${mcLabel}.jar")
 }).get()
 if (!radianteJar.isFile()) {
 	throw new GradleException("Radiante jar not found: ${radianteJar}. Build it with ./gradlew :fabric:build in ${project.radiante_dir}, or set radiante_jar.")
@@ -58,7 +60,7 @@ loom {
 
 processResources {
 	def version = project.version
-	def mcVersion = project.minecraft_version
+	def mcVersion = project.minecraft_version_range
 	inputs.property "version", version
 	inputs.property "minecraft_version", mcVersion
 
@@ -68,5 +70,5 @@ processResources {
 }
 
 jar {
-	archiveFileName.set("${project.archives_base_name}-${project.version}+${project.minecraft_version}.jar")
+	archiveFileName.set("${project.archives_base_name}-${project.version}+${project.minecraft_version_label}.jar")
 }
